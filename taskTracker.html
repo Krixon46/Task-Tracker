@@ -8,39 +8,52 @@
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <header>Task Tracker</header>
+    <header id="main-header">Task Tracker</header>
 
-    <section class = "container">
-        <form id="TODO-FORM">
-        <h1>Task Input Details</h1>
-        <div class="msg"></div>
-        <div>
-        <label for = "taskName">Task Name: </label>
-        <input type = "text" id = "taskName" value="hehe">
+    <!-- 
+        Update 02: Welcome Screen Section 
+        This is the "First Page" of our application. It is visible by default.
+        It contains the name input and the "Get Started" button.
+    -->
+    <section id="welcome-screen" class="container">
+        <h1>Welcome to Task Tracker</h1>
+        <p class="welcome-text">Please enter your name to manage your tasks efficiently.</p>
+        <div class="name-input-group">
+            <label for="userName">Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name here...">
         </div>
-        <div>
-            <fieldset>
-                <legend>What is the priority of this task? </legend>
-                <label><input  type="radio" name="priorityType" value = "High"> High</label>
-                <!-- <label><input  type="radio" name="priorityType" value = "Moderate"> Moderate</label> -->
-                <label><input  type="radio" name="priorityType" value = "Low"> Low</label>
-            </fieldset>
-        </div>
-        <div>
-            <fieldset>
-                <legend>What is the status of this task? </legend>
-                <label><input  type="radio" name="status" value = "not completed"> Not Completed</label>
-                <label><input  type="radio" name="status" value = "completed"> Completed</label>
-            </fieldset>
-        </div>
-        <input id="submitbtn" class = "btn" type="submit" value = "submit">
-        </form>
-
-
-        <ul id="taskList"></ul>
-
+        <button id="start-btn" class="btn">Get Started</button>
     </section>
-    <script src="reactPart.js"></script>
+
+    <!-- 
+        Update 02: Main Application Section 
+        This is the "Second Page" where tasks are managed.
+        It is hidden by default using 'style="display: none;"'.
+        The JavaScript will show this section once the user enters their name.
+    -->
+    <section id="main-app" style="display: none;">
+        <section class = "container">
+            <form id="TODO-FORM">
+            <h1>Task Input Details</h1>
+            <div class="msg"></div>
+            <div>
+            <label for = "taskName">Task Name: </label>
+            <input type = "text" id = "taskName" value="">
+            </div>
+            <div>
+                <fieldset>
+                    <legend>What is the priority of this task? </legend>
+                    <label><input  type="radio" name="priorityType" value = "High"> High</label>
+                    <label><input  type="radio" name="priorityType" value = "Low"> Low</label>
+                </fieldset>
+            </div>
+            <input id="submitbtn" class = "btn" type="submit" value = "submit">
+            </form>
+
+            <ul id="taskList"></ul>
+
+        </section>
+    </section>
     <script src="taskTracker_02.js"></script>
   </body>
   </html>
